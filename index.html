@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mapa GTA SA — punkty</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <h1>Mapka dyn 4Life</h1>
+      <div class="help">
+        Dynie są z roku 2025
+      </div>
+      <div class="actions">
+        <button id="editToggleBtn" class="btn">Włącz edycję</button>
+        <span id="roleIndicator" class="role-indicator">Tryb podglądu</span>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Zakładki miast">
+        <button class="tab" data-city="LS" title="Los Santos">LS</button>
+        <button class="tab" data-city="SF" title="San Fierro">SF</button>
+        <button class="tab" data-city="LV" title="Las Venturas">LV</button>
+      </aside>
+
+      <div id="map" class="map" aria-label="Mapa GTA San Andreas" role="img">
+        <div id="mapContent" class="map-content"></div>
+        <!-- Overlay do wprowadzania URL obrazka (zamiast prompt) -->
+        <div id="imgOverlay" class="img-overlay hidden" role="dialog" aria-label="Dodaj obrazek">
+          <div class="overlay-row">
+            <label for="imgOverlayInput">URL obrazka (Imgur):</label>
+            <input id="imgOverlayInput" type="text" placeholder="https://i.imgur.com/..." />
+          </div>
+          <div class="overlay-actions">
+            <button id="imgOverlaySave" class="btn primary">Zapisz</button>
+            <button id="imgOverlayClear" class="btn danger">Usuń obraz</button>
+            <button id="imgOverlayCancel" class="btn">Anuluj</button>
+            <span id="imgOverlayMsg" class="msg" aria-live="polite"></span>
+          </div>
+        </div>
+        <!-- Overlay do trybu edycji (logowanie edytora) -->
+        <div id="roleOverlay" class="role-overlay hidden" role="dialog" aria-label="Tryb edycji">
+          <div class="overlay-row">
+            <label for="roleOverlayInput">Włącz edytor:</label>
+            <input id="roleOverlayInput" type="password" placeholder="" />
+          </div>
+          <div class="overlay-actions">
+            <button id="roleOverlaySave" class="btn primary">Włącz edycję</button>
+            <button id="roleOverlayCancel" class="btn">Anuluj</button>
+            <span id="roleOverlayMsg" class="msg" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
